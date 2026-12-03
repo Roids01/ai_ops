@@ -49,7 +49,7 @@ Safe to run any time (AGENTS.md §6):
 ```bash
 hostnamectl; cat /etc/os-release; uname -r
 free -h; df -h /; vcgencmd measure_temp
-docker ps --format 'table {{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}'
-docker inspect --format '{{.Name}}: {{range .Mounts}}{{.Source}} {{end}}' $(docker ps -q)
+sudo docker ps --format 'table {{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}'
+sudo docker inspect --format '{{.Name}}: {{range .Mounts}}{{.Source}} {{end}}' $(sudo docker ps -q)
 systemctl is-active tailscaled docker
 ```
