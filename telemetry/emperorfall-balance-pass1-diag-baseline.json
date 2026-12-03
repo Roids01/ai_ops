@@ -1,0 +1,479 @@
+{
+ "label": "Pass 1 diagnostic baseline (unchanged rules, 20/cell)",
+ "commit": "emperorfall@1b0b198",
+ "generated": "2026-12-03T22:58:59.105Z",
+ "sources": [
+  {
+   "ran": "2026-12-03T22:55:39.126Z",
+   "games": 20,
+   "errors": []
+  }
+ ],
+ "overall": {
+  "n": 180,
+  "wins": 102,
+  "winRate": 0.567,
+  "ci95": [
+   0.494,
+   0.637
+  ]
+ },
+ "byDiff": {
+  "easy": {
+   "n": 60,
+   "wins": 48,
+   "winRate": 0.8,
+   "ci95": [
+    0.682,
+    0.882
+   ]
+  },
+  "normal": {
+   "n": 60,
+   "wins": 38,
+   "winRate": 0.633,
+   "ci95": [
+    0.507,
+    0.744
+   ]
+  },
+  "hard": {
+   "n": 60,
+   "wins": 16,
+   "winRate": 0.267,
+   "ci95": [
+    0.171,
+    0.39
+   ]
+  }
+ },
+ "random": {
+  "n": 0,
+  "wins": 0,
+  "winRate": null,
+  "ci95": null
+ },
+ "cells": [
+  {
+   "diff": "easy",
+   "strat": "balanced",
+   "games": 20,
+   "errors": 0,
+   "winRate": 0.7,
+   "lossDayMedian": 18,
+   "lossDayP10": 14,
+   "goldEndMedian": 154,
+   "popEndMedian": 34,
+   "killsMedian": 109,
+   "scoreMedian": 3169,
+   "msPerGame": 3959,
+   "lossDays": {
+    "14": 1,
+    "15": 1,
+    "18": 2,
+    "20": 2
+   },
+   "lossKeepBy": {
+    "brute": 24,
+    "ram": 15,
+    "runner": 8,
+    "raider": 7,
+    "shaman": 5,
+    "sapper": 4
+   }
+  },
+  {
+   "diff": "easy",
+   "strat": "turtle",
+   "games": 20,
+   "errors": 0,
+   "winRate": 0.95,
+   "lossDayMedian": 15,
+   "lossDayP10": 15,
+   "goldEndMedian": 165,
+   "popEndMedian": 34,
+   "killsMedian": 114,
+   "scoreMedian": 3036,
+   "msPerGame": 7728,
+   "lossDays": {
+    "15": 1
+   },
+   "lossKeepBy": {
+    "sapper": 4,
+    "raider": 3,
+    "runner": 2,
+    "brute": 2,
+    "archer": 1,
+    "shaman": 1
+   }
+  },
+  {
+   "diff": "easy",
+   "strat": "economy",
+   "games": 20,
+   "errors": 0,
+   "winRate": 0.75,
+   "lossDayMedian": 20,
+   "lossDayP10": 15,
+   "goldEndMedian": 299,
+   "popEndMedian": 39,
+   "killsMedian": 101,
+   "scoreMedian": 3122,
+   "msPerGame": 7762,
+   "lossDays": {
+    "15": 1,
+    "19": 1,
+    "20": 3
+   },
+   "lossKeepBy": {
+    "ram": 24,
+    "runner": 8,
+    "sapper": 8,
+    "raider": 6,
+    "brute": 4,
+    "shaman": 3
+   }
+  },
+  {
+   "diff": "normal",
+   "strat": "balanced",
+   "games": 20,
+   "errors": 0,
+   "winRate": 0.6,
+   "lossDayMedian": 19,
+   "lossDayP10": 12,
+   "goldEndMedian": 170,
+   "popEndMedian": 34,
+   "killsMedian": 131,
+   "scoreMedian": 4459,
+   "msPerGame": 7307,
+   "lossDays": {
+    "12": 1,
+    "14": 1,
+    "15": 2,
+    "19": 1,
+    "20": 3
+   },
+   "lossKeepBy": {
+    "ram": 30,
+    "brute": 16,
+    "raider": 14,
+    "runner": 8,
+    "shaman": 5,
+    "sapper": 4,
+    "archer": 1
+   }
+  },
+  {
+   "diff": "normal",
+   "strat": "turtle",
+   "games": 20,
+   "errors": 0,
+   "winRate": 0.9,
+   "lossDayMedian": 20,
+   "lossDayP10": 18,
+   "goldEndMedian": 202,
+   "popEndMedian": 31,
+   "killsMedian": 136,
+   "scoreMedian": 4301,
+   "msPerGame": 7153,
+   "lossDays": {
+    "18": 1,
+    "20": 1
+   },
+   "lossKeepBy": {
+    "ram": 9,
+    "sapper": 8,
+    "runner": 3,
+    "raider": 3
+   }
+  },
+  {
+   "diff": "normal",
+   "strat": "economy",
+   "games": 20,
+   "errors": 0,
+   "winRate": 0.4,
+   "lossDayMedian": 20,
+   "lossDayP10": 15,
+   "goldEndMedian": 261,
+   "popEndMedian": 30,
+   "killsMedian": 136,
+   "scoreMedian": 4171,
+   "msPerGame": 7717,
+   "lossDays": {
+    "15": 5,
+    "20": 7
+   },
+   "lossKeepBy": {
+    "brute": 30,
+    "raider": 28,
+    "ram": 24,
+    "shaman": 8,
+    "sapper": 8,
+    "runner": 7
+   }
+  },
+  {
+   "diff": "hard",
+   "strat": "balanced",
+   "games": 20,
+   "errors": 0,
+   "winRate": 0.2,
+   "lossDayMedian": 18,
+   "lossDayP10": 10,
+   "goldEndMedian": 137,
+   "popEndMedian": 28,
+   "killsMedian": 148,
+   "scoreMedian": 6012,
+   "msPerGame": 7814,
+   "lossDays": {
+    "10": 2,
+    "13": 1,
+    "14": 1,
+    "15": 3,
+    "17": 1,
+    "18": 1,
+    "20": 7
+   },
+   "lossKeepBy": {
+    "brute": 38,
+    "raider": 37,
+    "ram": 36,
+    "runner": 21,
+    "sapper": 12,
+    "shaman": 9
+   }
+  },
+  {
+   "diff": "hard",
+   "strat": "turtle",
+   "games": 20,
+   "errors": 0,
+   "winRate": 0.45,
+   "lossDayMedian": 15,
+   "lossDayP10": 15,
+   "goldEndMedian": 196,
+   "popEndMedian": 24,
+   "killsMedian": 148,
+   "scoreMedian": 5811,
+   "msPerGame": 6529,
+   "lossDays": {
+    "14": 1,
+    "15": 5,
+    "18": 1,
+    "20": 4
+   },
+   "lossKeepBy": {
+    "raider": 32,
+    "ram": 27,
+    "brute": 18,
+    "runner": 13,
+    "sapper": 12,
+    "shaman": 4
+   }
+  },
+  {
+   "diff": "hard",
+   "strat": "economy",
+   "games": 20,
+   "errors": 0,
+   "winRate": 0.15,
+   "lossDayMedian": 17,
+   "lossDayP10": 10,
+   "goldEndMedian": 208,
+   "popEndMedian": 25,
+   "killsMedian": 135,
+   "scoreMedian": 5597,
+   "msPerGame": 7148,
+   "lossDays": {
+    "10": 2,
+    "11": 1,
+    "12": 1,
+    "13": 1,
+    "14": 1,
+    "15": 2,
+    "17": 1,
+    "18": 1,
+    "19": 2,
+    "20": 5
+   },
+   "lossKeepBy": {
+    "raider": 46,
+    "brute": 34,
+    "ram": 30,
+    "runner": 20,
+    "sapper": 16,
+    "shaman": 7,
+    "archer": 3
+   }
+  }
+ ],
+ "lossDays": {
+  "10": 4,
+  "11": 1,
+  "12": 2,
+  "13": 2,
+  "14": 5,
+  "15": 20,
+  "17": 2,
+  "18": 6,
+  "19": 4,
+  "20": 32
+ },
+ "bossNightLossRate": {
+  "d15d20": 52,
+  "games": 180,
+  "rate": 0.289
+ },
+ "keepShareOnLoss": {
+  "ram": {
+   "dmg": 195,
+   "share": 0.26
+  },
+  "raider": {
+   "dmg": 176,
+   "share": 0.235
+  },
+  "brute": {
+   "dmg": 166,
+   "share": 0.221
+  },
+  "runner": {
+   "dmg": 90,
+   "share": 0.12
+  },
+  "sapper": {
+   "dmg": 76,
+   "share": 0.101
+  },
+  "shaman": {
+   "dmg": 42,
+   "share": 0.056
+  },
+  "archer": {
+   "dmg": 5,
+   "share": 0.007
+  }
+ },
+ "diag": [
+  {
+   "games": 180,
+   "homeByDay": {
+    "1": {
+     "home": 180,
+     "lost": 0,
+     "pLose": 0
+    },
+    "2": {
+     "home": 180,
+     "lost": 0,
+     "pLose": 0
+    },
+    "3": {
+     "home": 180,
+     "lost": 0,
+     "pLose": 0
+    },
+    "4": {
+     "home": 180,
+     "lost": 0,
+     "pLose": 0
+    },
+    "5": {
+     "home": 180,
+     "lost": 0,
+     "pLose": 0
+    },
+    "6": {
+     "home": 52,
+     "lost": 0,
+     "pLose": 0
+    },
+    "7": {
+     "home": 44,
+     "lost": 0,
+     "pLose": 0
+    },
+    "8": {
+     "home": 35,
+     "lost": 0,
+     "pLose": 0
+    },
+    "9": {
+     "home": 23,
+     "lost": 0,
+     "pLose": 0
+    },
+    "10": {
+     "home": 180,
+     "lost": 4,
+     "pLose": 0.022
+    },
+    "11": {
+     "home": 23,
+     "lost": 1,
+     "pLose": 0.043
+    },
+    "12": {
+     "home": 16,
+     "lost": 2,
+     "pLose": 0.125
+    },
+    "13": {
+     "home": 19,
+     "lost": 2,
+     "pLose": 0.105
+    },
+    "14": {
+     "home": 21,
+     "lost": 5,
+     "pLose": 0.238
+    },
+    "15": {
+     "home": 166,
+     "lost": 20,
+     "pLose": 0.12
+    },
+    "16": {
+     "home": 10,
+     "lost": 0,
+     "pLose": 0
+    },
+    "17": {
+     "home": 11,
+     "lost": 2,
+     "pLose": 0.182
+    },
+    "18": {
+     "home": 12,
+     "lost": 6,
+     "pLose": 0.5
+    },
+    "19": {
+     "home": 18,
+     "lost": 4,
+     "pLose": 0.222
+    },
+    "20": {
+     "home": 134,
+     "lost": 32,
+     "pLose": 0.239
+    }
+   },
+   "rally": {
+    "bossNights": 660,
+    "procs": 20,
+    "rallied": 68,
+    "keepDmgRalliedOnLoss": 0,
+    "keepDmgOnLoss": 750
+   },
+   "warlordAtLoss": {
+    "none": 22,
+    "alive": 32,
+    "in_queue": 21,
+    "dead": 3
+   }
+  }
+ ]
+}

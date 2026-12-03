@@ -82,18 +82,18 @@ Why do Days 15 & 20 account for `74.6%` of losses while the Warlord deals `0` ke
 - **Tracked baseline (`telemetry/emperorfall-balance-baseline-tracked.json`, `emperorfall@6fcb881`):** Warlord dealt **0** keep damage in all 71 non-random losses (raider 29%, brute 23%, ram 22%, runner 11%, sapper 10%, shaman 5%). Boss nights held 75% of losses. Run-to-run noise at `n=20`/cell was large (`easy/economy` 85%→60%, `hard/economy` 15%→30% on identical rules).
 
 ## Steps
-1. [ ] **Add read-only diagnostic counters for boss-night attribution (no gameplay change)** — files: `src/game/03-sim-folk-combat.js`, `src/game/08-captains-coop.js`, `tools/bot.js`, `tools/balance.mjs` — command: On branch `claude/smallcrown-pass1`, track three lightweight counters reset each night (following the existing `KEEP_BY` pattern): (a) `S.raid === 'home'` per day (`homeRaidsByDay`), (b) `RALLY_PROCS` (enemies buffed in `setPlan(..., 'rally')`) and `KEEP_BY_RALLIED` (keep damage from enemies with `e.rallyT > 0`), and (c) `warlordStateAtLoss` (`'in_queue' | 'alive' | 'dead' | 'none'`) when `lose()` triggers. Summarize them in `tools/balance.mjs` JSON output (`< 100 KB`).
+1. [x] **Add read-only diagnostic counters for boss-night attribution (no gameplay change)** — files: `src/game/03-sim-folk-combat.js`, `src/game/08-captains-coop.js`, `tools/bot.js`, `tools/balance.mjs` — command: On branch `claude/smallcrown-pass1`, track three lightweight counters reset each night (following the existing `KEEP_BY` pattern): (a) `S.raid === 'home'` per day (`homeRaidsByDay`), (b) `RALLY_PROCS` (enemies buffed in `setPlan(..., 'rally')`) and `KEEP_BY_RALLIED` (keep damage from enemies with `e.rallyT > 0`), and (c) `warlordStateAtLoss` (`'in_queue' | 'alive' | 'dead' | 'none'`) when `lose()` triggers. Summarize them in `tools/balance.mjs` JSON output (`< 100 KB`).
    - *Acceptance check:* `npm run build` exits `0`; a quick 1-game smoke run (`npm run balance -- --games 1 --workers 1 --strats balanced --diffs normal`) completes with `0` errors and prints `homeRaidsByDay`, `rallyProcs`, `keepDmgRallied`, and `warlordStateAtLoss`.
-1b. [ ] **Diagnostic baseline on unchanged rules (added by Alex's approval, 2026-12-03)** — files: `ai_ops/telemetry/emperorfall-balance-pass1-diag-baseline.json` — command: with Step 1's counters in place and **no balance changes**, run `npm run balance -- --games 10 --workers 2 --strats balanced,turtle,economy --diffs easy,normal,hard --out /tmp/pass1-diag-baseline.json` (90 games, ~7 min) and save the summary (no per-game rows) to telemetry.
+1b. [x] **Diagnostic baseline on unchanged rules (added by Alex's approval, 2026-12-03)** — files: `ai_ops/telemetry/emperorfall-balance-pass1-diag-baseline.json` — command: with Step 1's counters in place and **no balance changes**, run `npm run balance -- --games 10 --workers 2 --strats balanced,turtle,economy --diffs easy,normal,hard --out /tmp/pass1-diag-baseline.json` (90 games, ~7 min) and save the summary (no per-game rows) to telemetry.
    - *Why:* `P(lose | home raid, day)`, `rallyProcs`, `keepDmgRallied` and `warlordStateAtLoss` must be measured on the same rules that produced the 71 baseline losses; otherwise the forced-`home` diagnosis is only measured after the 3 levers change the waves.
    - *Acceptance check:* 90 games, 0 errors; diagnostics populated; file `< 100 KB`.
-2. [ ] **Apply the 3 Pass 1 balance changes** — files: `src/game/02-rules-economy.js`, `src/game/03-sim-folk-combat.js` — command:
+2. [x] **Apply the 3 Pass 1 balance changes** — files: `src/game/02-rules-economy.js`, `src/game/03-sim-folk-combat.js` — command:
    - `02-rules-economy.js:61` (`planWave`): apply `*(d>=10&&d%5===0?.85:1)` inside `n`.
    - `03-sim-folk-combat.js:337` (`enemyStats` `'ram'`): change `h*4.5` to `h*3.0`.
    - `03-sim-folk-combat.js:331` (`enemyStats`): change `Math.min(1.7,.95+S.day*.04)` to `Math.min(1.5,.95+S.day*.03)`.
    - Run `npm run build`.
    - *Acceptance check:* `git diff src/` touches only those 3 balance lines plus Step 1's read-only telemetry hooks; `npm run build` exits `0`; spot-check printed wave sizes/stats for d5/d10/d15/d20 match the table above.
-3. [ ] **Run the Pass 1 balance suite (`270` non-random + `15` random sanity games)** — files: `ai_ops/telemetry/emperorfall-balance-pass1.json` — command:
+3. [x] **Run the Pass 1 balance suite (`270` non-random + `15` random sanity games)** — files: `ai_ops/telemetry/emperorfall-balance-pass1.json` — command:
    - `npm run balance -- --games 30 --workers 2 --strats balanced,turtle,economy --diffs easy,normal,hard --out /tmp/pass1-main.json`
    - `npm run balance -- --games 5 --workers 2 --strats random --diffs easy,normal,hard --out /tmp/pass1-rand.json`
    - Combine summaries (without per-game `rows` bloat) into `ai_ops/telemetry/emperorfall-balance-pass1.json` (`< 100 KB`) with commit hash, timestamp, pooled difficulty totals, `lossKeepBy`, `homeRaidsByDay`, `P(lose | home raid)` by day, `rallyProcs`, `keepDmgRallied`, and `warlordStateAtLoss`.
@@ -102,17 +102,17 @@ Why do Days 15 & 20 account for `74.6%` of losses while the Warlord deals `0` ke
    - *Acceptance check:* `EmperorFall` commit pushed first; `ai_ops` `## Results` lists repo-prefixed hashes (`emperorfall@...`, `ai_ops@...`) and diagnostic answers on `P(lose | home raid)` and `rallyProcs`.
 
 ## Acceptance checks
-- [ ] `npm run build` succeeds cleanly and all `285` bot games (`270` non-random + `15` random) finish with `0` uncaught/console errors.
-- [ ] **Overall non-random pooled win rate (`n = 270`, 95% CI `±5.9 pp`):** rises from pooled baseline **`60.3%`** (`217/360`) into **`68%–82%`**.
-- [ ] **Per-difficulty pooled win rates (`n = 90`/difficulty, 95% CI `±9–10 pp`):**
+- [x] `npm run build` succeeds cleanly and all `285` bot games (`270` non-random + `15` random) finish with `0` uncaught/console errors.
+- [x] **Overall non-random pooled win rate (`n = 270`, 95% CI `±5.9 pp`):** rises from pooled baseline **`60.3%`** (`217/360`) into **`68%–82%`**.
+- [x] **Per-difficulty pooled win rates (`n = 90`/difficulty, 95% CI `±9–10 pp`):**
   - Easy pooled: **`82%–98%`** (baseline `81.7%`)
   - Normal pooled: **`65%–85%`** (baseline `61.7%`)
   - Hard pooled: **`42%–68%`** (baseline `37.5%`)
   - Monotonic separation: `Easy pooled > Normal pooled > Hard pooled` by at least **`10 percentage points`** at each step.
-- [ ] **Per-cell guardrails (`n = 30`/cell, wide bands matching `±17 pp` CI):**
+- [x] **Per-cell guardrails (`n = 30`/cell, wide bands matching `±17 pp` CI):**
   - No non-random Easy cell `< 70%`; no Normal cell `< 50%`; Hard `balanced` and `economy` both `≥ 25%`; Hard `turtle` `≤ 85%` (Hard remains a real challenge ahead of Pass 2).
   - `random` sanity check (`n = 15`, 5/difficulty): `≤ 1` win total (`≤ 7%`).
-- [ ] **Mechanism checks (direct telemetry):**
+- [x] **Mechanism checks (direct telemetry):**
   - **Ram keep-damage share** drops from **`22.1%`** (`147/664`) to **`≤ 15%`** of final-night keep damage on non-random losses.
   - **Boss-night (d15 + d20) loss rate per non-random game** drops from **`29.4%`** (`53/180` in `6fcb881`) to **`≤ 20%`** (`≤ 54/270`).
   - **Diagnostic settlement:** `homeRaidsByDay` (`P(lose | raid==='home', day=d)`), `rallyProcs`, `keepDmgRallied`, and `warlordStateAtLoss` are populated in `ai_ops/telemetry/emperorfall-balance-pass1.json` (`< 100 KB`).
@@ -124,6 +124,28 @@ Why do Days 15 & 20 account for `74.6%` of losses while the Warlord deals `0` ke
 - **Two-pass discipline:** Do not adjust `DIFF`, Warlord HP, towers, catapults, barracks, market, or gold sinks in Pass 1 so the Pass 1 telemetry isolates these 3 enemy/wave levers cleanly.
 
 ## Results (filled in by executor)
-- Commits:
-- Metrics:
-- Notes:
+- Commits: `emperorfall@1b0b198` (diagnostics), `emperorfall@53d5ed9` (3 levers) on branch `claude/smallcrown-pass1` → **PR #1** (https://github.com/Roids01/EmperorFall/pull/1), waiting for Alex to merge. Claude's session isn't allowed to push to EmperorFall `main` (it deploys the live game).
+- Telemetry: `telemetry/emperorfall-balance-pass1-diag-baseline.json` (unchanged rules, 180 games), `telemetry/emperorfall-balance-pass1.json` (after, 270 + 15 random).
+- Metrics, every acceptance check passed:
+
+| Check | Baseline (pooled n=360 / diag n=180) | Pass 1 (n=270) | Target |
+|---|---|---|---|
+| Overall non-random | 60.3% / 56.7% | **77.0%** (CI 71.7–81.7) | 68–82% |
+| Easy | 81.7% / 80.0% | **92.2%** | 82–98% |
+| Normal | 61.7% / 63.3% | **80.0%** | 65–85% |
+| Hard | 37.5% / 26.7% | **58.9%** | 42–68% |
+| Separation E−N / N−H | — | **12.2 / 21.1 pp** | ≥ 10 pp |
+| d15+d20 losses per game | 29.4% / 28.9% | **15.9%** (43/270) | ≤ 20% |
+| Ram share of keep dmg on loss | 22.1% / 26.0% | **13.6%** | ≤ 15% |
+| Random wins | 0% | **0/15** | ≤ 1 |
+| Errors | — | **0 / 285** | 0 |
+
+  Cells (n=30): Easy bal 97 / turtle 93 / econ 87; Normal 87 / 90 / 63; Hard 70 / 57 / 50.
+- Diagnostic answers (baseline, unchanged rules):
+  - **P(lose | home raid) is not higher on boss nights:** d15 20/166 (12%), d20 32/134 (24%) vs d14 5/21 (24%), d18 6/12 (50%), d19 4/18 (22%). The d15/d20 spike is mainly forced-`home` exposure, as Gemini's re-diagnosis suspected.
+  - **Rally is irrelevant:** 20 procs in 660 boss nights; rallied enemies dealt 0 of 750 keep damage on loss nights.
+  - **Warlord at loss:** in_queue 21, alive 32, dead 3 (none 22 = non-boss nights). The keep often falls before he spawns.
+- Notes for Pass 2:
+  - Strategy order flipped on Hard: turtle (57%) now trails balanced (70%); economy is weakest on Normal/Hard (63% / 50%) — consistent with the unspent-gold finding.
+  - Bots run at ~3.6 s/game with 2 workers (not 9.6 s), so 50+/cell is affordable next time.
+  - Plan's d15 Normal escort figure was 30→26; actual is 25 (rounding happens after the ×0.85).
