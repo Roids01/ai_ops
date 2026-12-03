@@ -28,12 +28,12 @@ Add the third collector to `skynet_intel`: ReliefWeb's disaster and crisis recor
 ## Steps
 
 ### Part A — code & offline tests (Executor: Claude)
-1. [ ] Branch `claude/reliefweb-feed` off `claude/intel-collector-mvp` in `skynet_intel`.
-2. [ ] `src/skynet_intel/collectors/reliefweb.py` + registry entry; `Collector.is_configured()` / `enabled` support in `register_sources` and `cmd_run`; `.env.example` gets `RELIEFWEB_APPNAME=`; README and AGENTS layout updated.
+1. [x] Branch `claude/reliefweb-feed` off `claude/intel-collector-mvp` in `skynet_intel`.
+2. [x] `src/skynet_intel/collectors/reliefweb.py` + registry entry; `Collector.is_configured()` / `enabled` support in `register_sources` and `cmd_run`; `.env.example` gets `RELIEFWEB_APPNAME=`; README and AGENTS layout updated.
    - *Acceptance:* `skynet-intel run --dry-run` without an app name shows `reliefweb skipped`; with one, the URL carries `appname=` and the include fields.
-3. [ ] Tests + fixture (`tests/fixtures/reliefweb_disasters.json`, `tests/test_reliefweb.py`, CLI cases).
+3. [x] Tests + fixture (`tests/fixtures/reliefweb_disasters.json`, `tests/test_reliefweb.py`, CLI cases).
    - *Acceptance:* full suite passes offline: parsing, missing-field rejection, malformed JSON error, skip-when-unconfigured, not flagged by Momus while disabled, flagged if enabled and failing, 403 surfaces as an error.
-4. [ ] Push branch; record results here; update `STATE.md`.
+4. [x] Push branch; record results here; update `STATE.md`.
 
 ### Part B — switch on (Executor: node-local agent, after the MVP's Part B)
 5. [ ] **Alex:** request a ReliefWeb app name (specific, e.g. `skynet-intel-<something-unique>`), then put it in `/home/roids01/skynet_intel/.env` as `RELIEFWEB_APPNAME=`.
@@ -51,6 +51,9 @@ Add the third collector to `skynet_intel`: ReliefWeb's disaster and crisis recor
 - **"Geopolitical" scope:** ReliefWeb disasters are mostly natural hazards plus complex emergencies and conflicts flagged by OCHA. Armed-conflict event data (e.g. ACLED/GDELT) would be a separate plan.
 
 ## Results (filled in by executor)
-- Commits:
-- Metrics:
-- Notes:
+- Commits: `skynet_intel@1898e0f` (branch `claude/reliefweb-feed`, based on `claude/intel-collector-mvp`)
+- Metrics: 45/45 offline tests pass (12 new). Fixture smoke run: off → `reliefweb skipped`, verdict nominal; on → 3 geopolitical events, repeat run 0 inserted.
+- Notes (Part A, Claude, 2026-12-03):
+  - Live response not checked: Claude's sandbox can't reach api.reliefweb.int, and every request needs an approved app name anyway. Fixture follows the documented v2 shape; Step 6's dry run is the live check.
+  - Review prompt for Antigravity: `prompts/antigravity-02-review-reliefweb.md`.
+  - Merge order: MVP branch → `main` first (MVP Step 9), then this branch.
