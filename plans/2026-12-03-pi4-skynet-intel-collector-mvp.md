@@ -3,7 +3,7 @@ project: pi4-skynet
 title: Intelligence Dashboard — First Data Collector MVP (SQLite + Biosurveillance & Economic Feeds)
 author: gemini
 executor: claude (steps 1-5) / node-local agent (steps 6-9)
-status: draft   # draft → approved → in-progress → done
+status: in-progress   # draft → approved → in-progress → done
 created: 2026-12-03
 ---
 
