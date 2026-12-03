@@ -1,6 +1,6 @@
 # AGENTS.md — Shared Operating Rules
 
-These rules apply to **every** AI agent working in this hub or in any project repo that links back to it (Gemini and Claude Code). Model-specific files (`GEMINI.md`, `CLAUDE.md`) import this file and add only what is unique to each model.
+These rules apply to **every** AI agent working in this hub or in any project repo that links back to it (Gemini — in the browser or in Antigravity — and Claude Code). Model-specific files (`GEMINI.md`, `CLAUDE.md`) import this file and add only what is unique to each model.
 
 ## 1. Two-model workflow
 
@@ -11,7 +11,15 @@ These rules apply to **every** AI agent working in this hub or in any project re
 
 These are *lead* roles, not walls. Either model may plan or execute; the handoff protocol below is what keeps work coordinated.
 
+- **Agents with write access:** Claude Code and Gemini in Antigravity (Google's agent IDE) both edit, commit, and push directly. See §1a for how they avoid colliding.
 - **Browser-session fallback:** When an agent operates in a read-only web session without local git write access (e.g. Gemini in the browser), it outputs the complete plan or `STATE.md` row in a fenced Markdown block labeled with its target file path. Alex relays it to Claude Code, which saves, commits, and pushes it unchanged (apart from fixing formatting).
+
+### 1a. Two writers, one repo
+- **Pull first, always:** run `git pull --rebase` before starting any task and again right before every push.
+- **One owner per plan:** the agent named in a plan's `executor:` field is the only one that edits that plan's target files while it is `in-progress`. The other agent may read and comment, not edit.
+- **Small, frequent commits** to `main` are fine for `plans/`, `prompts/`, `STATE.md`, and `pi-setup/` notes. Code work in project repos goes on a branch named `<agent>/<slug>` (e.g. `antigravity/pi4-inventory`, `claude/smallcrown-pass1`) and merges once its acceptance checks pass.
+- **Never force-push.** If a rebase conflicts, stop and tell Alex which files clash instead of resolving the other agent's work away.
+- **Sign your commits:** start the commit body with `agent: claude` or `agent: antigravity` so the log shows who did what.
 
 ### Handoff protocol
 1. **Plan / Audit** — The planning model writes `plans/YYYY-MM-DD-<project>-<slug>.md` (or `-audit.md` for read-only audits) from `plans/_TEMPLATE.md`, with `status: draft` and `executor: <claude | gemini | none>`.
@@ -40,6 +48,8 @@ Never execute a plan that is still `draft` unless Alex says so directly.
 - Keep entries short. History belongs in `plans/` and git log, not STATE.md.
 
 ## 6. Secrets & safety
+- **Pi changes:** read-only checks on a Pi (status, logs, `docker ps`, disk/temp) need no approval. Installing, removing, or reconfiguring anything on a Pi — packages, containers, Pi-hole/DNS, Tailscale — needs an approved plan or Alex's direct OK. Mark those steps `[pi4]` or `[pi5]`.
+- Don't record tailnet IPs, auth keys, or passwords in committed files; refer to machines by hostname (`skynet`, `node`).
 - Never commit `.env`, keys, tokens, or credentials. Use `.env.example` with placeholder values.
 - Never paste secrets into plans, prompts, or telemetry summaries.
 - Ask before any destructive action (force-push, history rewrite, deleting branches or data on the Pi).
@@ -49,7 +59,7 @@ Never execute a plan that is still `draft` unless Alex says so directly.
 plans/      Plans and audit reports (handoff documents)
 prompts/    Reusable prompts for Gemini / Claude
 telemetry/  Summarized metrics from runs and the Pi (raw data stays local)
-pi-setup/   Raspberry Pi 5 provisioning notes and scripts
+pi-setup/   Raspberry Pi notes and scripts (Pi 4 "skynet" is live; Pi 5 is being built)
 ```
 
 ## 8. Project repos
