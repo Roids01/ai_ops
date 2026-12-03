@@ -3,7 +3,7 @@ project: emperorfall
 title: Small Crown Balance Pass 1 (Revised) — Keep-Damage Re-Diagnosis & 3-Lever Tuning
 author: gemini
 executor: claude
-status: draft   # draft → approved → in-progress → done
+status: in-progress   # draft → approved → in-progress → done
 created: 2026-12-03
 ---
 
@@ -73,6 +73,9 @@ Why do Days 15 & 20 account for `74.6%` of losses while the Warlord deals `0` ke
   - Per-difficulty pooled (`n=90`): CI `±10.1 pp` (MDE `~+16–18 pp`) → primary difficulty separation checks.
   - All non-random pooled (`n=270`): CI `±5.9 pp` (MDE `~+10 pp`) → primary overall lift check.
 
+## Approval
+- **Approved by Alex in chat (2026-12-03)** with one addition: Step 1b, a diagnostic baseline run on unchanged rules before the 3 levers. Executor: Claude, branch `claude/smallcrown-pass1` in `Roids01/EmperorFall`.
+
 ## Execution notes (Claude, 2026-11-24 — carried forward from original plan)
 - **Approved by Alex in chat** (2026-11-24): run in two passes; gold sink = **Option C (both)**, deferred to pass 2.
 - **Pass 1 scope:** keep-damage tracking (who destroys the keep, per night) → tracked baseline → enemy/boss-night changes only → rerun balance suite. Tower / catapult / barracks / market / gold sink wait for pass 2 so each change's effect can be measured.
@@ -81,6 +84,9 @@ Why do Days 15 & 20 account for `74.6%` of losses while the Warlord deals `0` ke
 ## Steps
 1. [ ] **Add read-only diagnostic counters for boss-night attribution (no gameplay change)** — files: `src/game/03-sim-folk-combat.js`, `src/game/08-captains-coop.js`, `tools/bot.js`, `tools/balance.mjs` — command: On branch `claude/smallcrown-pass1`, track three lightweight counters reset each night (following the existing `KEEP_BY` pattern): (a) `S.raid === 'home'` per day (`homeRaidsByDay`), (b) `RALLY_PROCS` (enemies buffed in `setPlan(..., 'rally')`) and `KEEP_BY_RALLIED` (keep damage from enemies with `e.rallyT > 0`), and (c) `warlordStateAtLoss` (`'in_queue' | 'alive' | 'dead' | 'none'`) when `lose()` triggers. Summarize them in `tools/balance.mjs` JSON output (`< 100 KB`).
    - *Acceptance check:* `npm run build` exits `0`; a quick 1-game smoke run (`npm run balance -- --games 1 --workers 1 --strats balanced --diffs normal`) completes with `0` errors and prints `homeRaidsByDay`, `rallyProcs`, `keepDmgRallied`, and `warlordStateAtLoss`.
+1b. [ ] **Diagnostic baseline on unchanged rules (added by Alex's approval, 2026-12-03)** — files: `ai_ops/telemetry/emperorfall-balance-pass1-diag-baseline.json` — command: with Step 1's counters in place and **no balance changes**, run `npm run balance -- --games 10 --workers 2 --strats balanced,turtle,economy --diffs easy,normal,hard --out /tmp/pass1-diag-baseline.json` (90 games, ~7 min) and save the summary (no per-game rows) to telemetry.
+   - *Why:* `P(lose | home raid, day)`, `rallyProcs`, `keepDmgRallied` and `warlordStateAtLoss` must be measured on the same rules that produced the 71 baseline losses; otherwise the forced-`home` diagnosis is only measured after the 3 levers change the waves.
+   - *Acceptance check:* 90 games, 0 errors; diagnostics populated; file `< 100 KB`.
 2. [ ] **Apply the 3 Pass 1 balance changes** — files: `src/game/02-rules-economy.js`, `src/game/03-sim-folk-combat.js` — command:
    - `02-rules-economy.js:61` (`planWave`): apply `*(d>=10&&d%5===0?.85:1)` inside `n`.
    - `03-sim-folk-combat.js:337` (`enemyStats` `'ram'`): change `h*4.5` to `h*3.0`.
