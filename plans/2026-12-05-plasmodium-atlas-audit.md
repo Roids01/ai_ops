@@ -156,26 +156,30 @@ Strong headless foundation (12 sections, 77.4 s): grid wrapping/symmetry, all 7 
 
 ---
 
-## Steps (Recommended Order of Work — max 5 steps, Executor: Claude)
+## Steps (Recommended Order of Work — split into Phase 1 Correctness & Phase 2 Pi 5 Perf, Executor: Claude)
+
+### Phase 1 — Correctness, `PA3.` save-code bump & repo hygiene (do first, PR #1)
 1. [ ] **Repo hygiene & CI guard (F6, F10):** Add `AGENTS.md` (linking to `ai_ops/AGENTS.md` + bundler/build rules), add generated-file header in `scripts/build.mjs`, and add `git diff --exit-code index.html` to `.github/workflows/ci.yml` — files: `AGENTS.md`, `scripts/build.mjs`, `.github/workflows/ci.yml` — command: `npm run build && git diff --exit-code index.html`.
 2. [ ] **Fix math & conservation bugs (F1, F2, F3, F7):** Clamp `cleared[c]` and `Uint8Array` writes (`land.js`, `paint.js`, `history.js`), switch `disease.js` SIR substeps to exponential transition fractions, cap `migrate()` outflow (`migration.js`), scale harbor timber check by `G2`, widen `pairKey` to `2^26`, and fix deluge/warming `sunk` overlap (`cataclysm.js`) — files: `src/sim/land.js`, `src/sim/disease.js`, `src/sim/migration.js`, `src/sim/routes.js`, `src/sim/economy.js`, `src/sim/politics.js`, `src/sim/cataclysm.js`, `src/sim/history.js`, `src/worker/paint.js`.
-3. [ ] **Add the 3 highest-value tests:** Extend `invariants()` for `cleared`/SIR/forest bounds, add extreme-rules + flood/deluge + fast-virus tests, and add `camera.js` round-trip + `index.html` build-sync tests — files: `test/run.mjs` — command: `npm test`.
-4. [ ] **Optimize Pi 5 hot paths (F4, F5, F9):** Bounded top-`k` selection in `rebuildLinks()`, precomputed `STEP_LEN` and deterministic per-year sea-search throttling in `routes.js`, sparse `traffic.list` iteration in `roadSegments()` (`paint.js`), and cached trig tables in `generateWorld()` (`generate.js`) — files: `src/sim/routes.js`, `src/worker/paint.js`, `src/world/generate.js` — command: `npm test && npm run bench`.
-5. [ ] **Rebuild & verify (`F8` optional):** Run `npm run build && npm test`, verify `index.html` diff is clean, commit on branch `claude/audit-fixes`, and record before/after benchmark numbers here and in `ai_ops/STATE.md`.
+3. [ ] **Bump save-code prefix to `PA3.` with `PA2.` compatibility notice:** Set `SAVE_PREFIX = 'PA3.'`, `SAVE_V = 4` in `src/worker/host.js:15`; accept `PA3.` in `parseSave()` (`src/ui/files.js:16-23`) and keep `PA2.` loadable with a flag (`warnOld: 2`) that shows a short toast in `src/ui/main.js:240-243` (`"Made before the December fixes; replay may differ."`) — files: `src/worker/host.js`, `src/ui/files.js`, `src/ui/main.js`, `README.md`.
+4. [ ] **Add the 3 highest-value tests & rebuild:** Extend `invariants()` for `cleared`/SIR/forest bounds, add extreme-rules + flood/deluge + fast-virus tests, update save-code tests for `PA3.`/`PA2.`/`PA1.`, and add `camera.js` round-trip + `index.html` build-sync tests; run `npm run build && npm test` on branch `claude/correctness-pa3` and open a PR — files: `test/run.mjs`, `index.html`.
+
+### Phase 2 — Pi 5 hot-path performance (separate follow-up PR, after Pi 5 server work resumes)
+5. [ ] **Optimize Pi 5 hot paths (F4, F5, F9; F8 optional):** Bounded top-`k` selection in `rebuildLinks()`, precomputed `STEP_LEN` and deterministic per-year sea-search throttling in `routes.js`, sparse `traffic.list` iteration in `roadSegments()` (`paint.js`), and cached trig tables in `generateWorld()` (`generate.js`); run `npm run build && npm test && npm run bench` on a separate branch (`claude/pi5-perf`) — files: `src/sim/routes.js`, `src/worker/paint.js`, `src/world/generate.js`.
 
 ## Acceptance checks
-- [ ] `npm test` passes 100% (including all 3 new test groups) with zero invariant failures.
-- [ ] `other-seed-42` at year 2000 has `0` cells with `cleared[c] > 1.0`, `0` SIR compartment overflows, and conserved population under `RULES.migration = 3`.
-- [ ] `npm run bench` shows worst-step spike cut by ≥50% (from 279 ms to <110 ms on x86) and `liveOverlay()` < 8 ms.
-- [ ] `npm run build && git diff --exit-code index.html` exits `0`.
+- [ ] *(Phase 1)* `npm test` passes 100% (including all 3 new test groups + `PA3.`/`PA2.`/`PA1.` save parsing) with zero invariant failures.
+- [ ] *(Phase 1)* `other-seed-42` at year 2000 has `0` cells with `cleared[c] > 1.0`, `0` SIR compartment overflows, and conserved population under `RULES.migration = 3`.
+- [ ] *(Phase 1)* `npm run build && git diff --exit-code index.html` exits `0`.
+- [ ] *(Phase 2)* `npm run bench` shows worst-step spike cut by ≥50% (from 279 ms to <110 ms on x86) and `liveOverlay()` < 8 ms.
 
 ## Risks / open questions
-- **Save-code replay compatibility:** Fixing **F1** (`cleared`), **F2** (SIR integration), **F3** (`migrate`), **F4** (`processPathQueue` sea-search pacing), and **F7** (harbor timber threshold) will change simulation trajectories for existing `PA2.` save codes (determinism is preserved for all new saves going forward). Ask Alex whether to bump `SAVE_PREFIX` / `SAVE_V` or accept the break while v2 is still early.
-- **Pi 5 GPU check:** Real Pi 5 Chromium/VideoCore VII FPS hasn't been measured yet; once Pi 5 is built, run `scripts/bench-browser.cjs` against `index.html` on Pi 5 to verify `adaptScale()` holds ≥30 fps.
+- **Save-code replay compatibility (resolved in Phase 1):** Bumping `SAVE_PREFIX` to `PA3.` clearly separates post-fix worlds while keeping `PA2.` codes loadable with a one-line warning that replay may differ. Note: if Phase 2 changes `processPathQueue()` sea-search pacing (`F4`), keep `F4` determinism-preserving or avoid changing RNG/order in `routes.js` so `PA3.` saves stay compatible across Phase 2 (pure speedups in `rebuildLinks` / `STEP_LEN` / `roadSegments` / `generateWorld` do not alter simulation trajectories!).
+- **Pi 5 GPU check:** Real Pi 5 Chromium/VideoCore VII FPS hasn't been measured yet; defer until Pi 5 transitions from robotics experiments to always-on server use.
 
 ## Proposed `STATE.md` row
 ```markdown
-| plasmodium-atlas | Full-repo audit & first plan drafted (`plans/2026-12-05-plasmodium-atlas-audit.md`: `cleared` Uint8 wrap, SIR Euler stability, `migrate` cap, Pi 5 `rebuildLinks`/`findSea`/`roadSegments` hot paths) | 12/12 test sections pass (77.4 s); bench 11.3 ms/yr @ yr 2000 (worst step 279 ms) | Alex: approve `plans/2026-12-05-plasmodium-atlas-audit.md` (decide on `PA2.` save version bump); Claude: execute steps 1–5 | Alex → Claude | 2026-12-05 |
+| plasmodium-atlas | Full-repo audit & 2-phase plan drafted (`plans/2026-12-05-plasmodium-atlas-audit.md`: Phase 1 correctness F1–F3/F7 + `PA3.` save bump; Phase 2 Pi 5 perf F4–F5 deferred) | 12/12 test sections pass (77.4 s); bench 11.3 ms/yr @ yr 2000 (worst step 279 ms) | Alex: approve Phase 1 of `plans/2026-12-05-plasmodium-atlas-audit.md`; Claude: execute Phase 1 on branch + PR | Alex → Claude | 2026-12-05 |
 ```
 
 ## Results (filled in by executor)
