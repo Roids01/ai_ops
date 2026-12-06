@@ -1,0 +1,25 @@
+title: MOMUS
+theme: dark
+color: slate
+headerStyle: boxedWidgets
+cardBlur: md
+cardStyle: hairline
+blockStyle: refined
+useEqualHeights: true
+disableCollapse: true
+hideVersion: true
+
+layout:
+  Core Services:
+    style: row
+    columns: 4
+  System:
+    style: row
+    columns: 3
+  Corridor Pulse:
+    style: column
+  Pi & Ops:
+    style: column
+  Projects:
+    style: row
+    columns: 4

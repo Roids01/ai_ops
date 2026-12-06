@@ -25,7 +25,7 @@ _Last updated: 2026-12-03 by Antigravity (confirmed via read-only inventory on s
 |---|---|---|---|
 | Pi-hole (`pihole/pihole:latest`) | Ad/tracker blocking, tailnet DNS | 53/tcp+udp (DNS), 8080/tcp (web UI → 80) | Healthy. Changing it affects DNS for every tailnet device — plan first |
 | Uptime Kuma (`louislam/uptime-kuma:2`) | Uptime monitoring | 3001/tcp | Healthy |
-| Homepage (`ghcr.io/gethomepage/homepage:latest`) | Dashboard | 3000/tcp | Healthy. Themed around Momus, Cyber Dragon style; mounts `docker.sock` |
+| Homepage (`ghcr.io/gethomepage/homepage:latest`) | Dashboard | 3000/tcp | Healthy. Cyber Dragon × Momus theme (redacted backup in `pi-setup/homepage/`); mounts `docker.sock` |
 | Portainer (`portainer/portainer-ce:lts`) | Docker management UI | 9443/tcp (HTTPS UI) | Mounts `docker.sock` |
 | changedetection (`ghcr.io/dgtlmoon/changedetection.io:latest`) | Web page change monitoring | 5000/tcp | Pairs with sockpuppetbrowser |
 | sockpuppetbrowser (`dgtlmoon/sockpuppetbrowser:latest`) | Headless browser for changedetection | Internal only (no host ports) | Companion container; no persistent mounts |

@@ -1,0 +1,59 @@
+# Copy to /home/roids01/homepage/config/services.yaml on skynet and replace placeholders.
+# Never commit real IPs or API keys.
+
+- Core Services:
+    - Pi-hole:
+        icon: pi-hole.png
+        href: http://<skynet-host>:8080/admin
+        description: Ad blocking
+        server: skynet
+        container: pihole
+        widget:
+          type: pihole
+          url: http://<skynet-host>:8080
+          version: 6
+          key: <pihole-api-key>
+    - Uptime Kuma:
+        icon: uptime-kuma.png
+        href: http://<skynet-host>:3001
+        description: Service monitor
+        server: skynet
+        container: uptime-kuma
+        widget:
+          type: uptimekuma
+          url: http://<skynet-host>:3001
+          slug: skynet
+    - Portainer:
+        icon: portainer.png
+        href: https://<skynet-host>:9443
+        description: Docker control panel
+        server: skynet
+        container: portainer
+        showStats: true
+    - Change Detection:
+        icon: changedetection.png
+        href: http://<skynet-host>:5000
+        description: Chelsea council watcher
+        server: skynet
+        container: changedetection
+        showStats: true
+
+- System:
+    - CPU:
+        widget:
+          type: glances
+          url: http://<pi-lan-ip>:61208
+          version: 4
+          metric: cpu
+    - Memory:
+        widget:
+          type: glances
+          url: http://<pi-lan-ip>:61208
+          version: 4
+          metric: memory
+    - Top Processes:
+        widget:
+          type: glances
+          url: http://<pi-lan-ip>:61208
+          version: 4
+          metric: process

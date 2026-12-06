@@ -1,0 +1,37 @@
+- Corridor Pulse:
+    - Live Site:
+        - abbr: CP
+          href: https://roidswarroom.netlify.app/
+          description: Chelsea war room
+    - Repo:
+        - abbr: GH
+          href: https://github.com/Roids01/corridor-pulse
+          description: corridor-pulse
+
+- Pi & Ops:
+    - ai_ops:
+        - abbr: AI
+          href: https://github.com/Roids01/ai_ops
+          description: Mission control
+    - skynet_intel:
+        - abbr: SI
+          href: https://github.com/Roids01/skynet_intel
+          description: Intel collectors
+
+- Projects:
+    - EmperorFall:
+        - abbr: EF
+          href: https://github.com/Roids01/EmperorFall
+          description: Kingdom defense
+    - Plasmodium Atlas:
+        - abbr: PA
+          href: https://github.com/Roids01/plasmodium-atlas
+          description: Civilization sim
+    - Clinical Judgment Shifts:
+        - abbr: CJ
+          href: https://github.com/Roids01/clinical-judgment-shifts
+          description: NCLEX practice
+    - Project Free Water:
+        - abbr: FW
+          href: https://github.com/Roids01/project-free-water
+          description: Cause site

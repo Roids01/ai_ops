@@ -1,0 +1,392 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Orbitron:wght@600;700;900&family=Rajdhani:wght@500;600;700&display=swap');
+
+:root {
+  --cyan: #00e5ff;
+  --cyan-soft: rgba(0, 229, 255, 0.22);
+  --chrome-hi: #f2f6f8;
+  --chrome-mid: #b8c4cc;
+  --chrome-lo: #687784;
+  --gold: #d4af37;
+  --obsidian: #050912;
+  --panel-bg: linear-gradient(155deg, rgba(220, 234, 246, 0.065) 0%, rgba(8, 15, 28, 0.84) 55%);
+  --panel-hover: linear-gradient(155deg, rgba(0, 229, 255, 0.10) 0%, rgba(11, 21, 38, 0.92) 60%);
+}
+
+html { background: var(--obsidian) !important; }
+body > div, #__next, #page_wrapper, #inner_wrapper { background: transparent !important; }
+
+body {
+  background:
+    radial-gradient(ellipse 85% 45% at 50% -12%, rgba(0, 229, 255, 0.16) 0%, transparent 62%),
+    radial-gradient(ellipse 60% 45% at 100% 100%, rgba(14, 116, 144, 0.10) 0%, transparent 55%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100'%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34L28 66v34' fill='none' stroke='%2300e5ff' stroke-opacity='0.065'/%3E%3Cpath d='M28 0v34L0 50v34l28 16 28-16V50L28 34' fill='none' stroke='%2300e5ff' stroke-opacity='0.035'/%3E%3C/svg%3E"),
+    var(--obsidian) !important;
+  background-attachment: fixed !important;
+  font-family: 'Rajdhani', sans-serif !important;
+  font-weight: 600;
+  color: #e6f0fa;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: -190px;
+  left: 50%;
+  width: 1100px;
+  height: 290px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse, rgba(0, 229, 255, 0.24) 0%, transparent 72%);
+  filter: blur(36px);
+  pointer-events: none;
+  z-index: 0;
+  animation: core-pulse 5s ease-in-out infinite;
+}
+@keyframes core-pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 0.9; }
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.014) 0 1px, transparent 1px 3px);
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* === Unified single-row equal-height command header === */
+#information-widgets {
+  padding-top: 0.55rem !important;
+  padding-bottom: 0 !important;
+}
+
+@media (min-width: 1180px) {
+  #widgets-wrap {
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
+    gap: 0.5rem !important;
+  }
+  #information-widgets-right {
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
+    flex-shrink: 0 !important;
+    gap: 0.5rem !important;
+  }
+}
+
+.widget-container,
+.information-widget-form {
+  background: var(--panel-bg) !important;
+  border: 1px solid var(--cyan-soft) !important;
+  border-radius: 10px !important;
+  padding: 6px 10px !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  min-height: 52px;
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow:
+    inset 0 1px 0 rgba(242, 246, 248, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.65),
+    0 6px 20px -10px rgba(0, 229, 255, 0.22) !important;
+}
+
+.information-widget-greeting span {
+  font-family: 'Orbitron', sans-serif !important;
+  font-size: 0.92rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  color: var(--chrome-hi) !important;
+  text-shadow: 0 0 10px rgba(0, 229, 255, 0.35);
+  white-space: nowrap;
+}
+
+.information-widget-resources > div {
+  flex-wrap: nowrap !important;
+  gap: 2px;
+}
+.information-widget-resource {
+  margin-right: 8px !important;
+  padding-top: 2px !important;
+  padding-bottom: 2px !important;
+}
+.information-widget-resource:last-child {
+  margin-right: 0 !important;
+}
+.information-widget-resource > div {
+  margin-left: 6px !important;
+  min-width: 68px !important;
+}
+
+.resource-icon {
+  width: 16px !important;
+  height: 16px !important;
+  color: var(--cyan) !important;
+  opacity: 0.85;
+}
+.resource-usage {
+  background: rgba(148, 179, 214, 0.16) !important;
+}
+.resource-usage > div {
+  background: linear-gradient(90deg, #0ea5e9, var(--cyan)) !important;
+  box-shadow: 0 0 6px rgba(0, 229, 255, 0.55);
+}
+
+/* Search box + properly centered G button */
+.information-widget-form {
+  flex: 0 1 185px !important;
+  max-width: 185px !important;
+  min-width: 145px !important;
+}
+.information-widget-form input {
+  background: rgba(4, 9, 18, 0.78) !important;
+  border: 1px solid rgba(148, 179, 214, 0.20) !important;
+  color: #eef6ff !important;
+  border-radius: 6px !important;
+  font-family: 'Rajdhani', sans-serif !important;
+  font-size: 0.85rem !important;
+  height: 32px !important;
+  padding-right: 36px !important;
+}
+.information-widget-form input:focus {
+  border-color: var(--cyan) !important;
+  box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.18) !important;
+  outline: none !important;
+}
+.information-widget-form button {
+  background: rgba(0, 229, 255, 0.12) !important;
+  border-left: 1px solid rgba(0, 229, 255, 0.24) !important;
+  border-radius: 0 5px 5px 0 !important;
+  top: auto !important;
+  bottom: 1px !important;
+  right: 1px !important;
+  height: 30px !important;
+  padding: 0 10px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.information-widget-form button svg {
+  color: var(--cyan) !important;
+}
+
+.information-widget-datetime {
+  font-size: 0.95rem !important;
+  white-space: nowrap;
+}
+.information-widget-openmeteo .widget-inner-text > div {
+  white-space: nowrap;
+}
+
+/* === Unified telemetry font for ALL numbers === */
+.information-widget-datetime,
+.information-widget-resources,
+.information-widget-openmeteo .widget-inner-text > div:first-child,
+.service-block-value,
+.service-container,
+.service-container div {
+  font-family: 'JetBrains Mono', monospace !important;
+  font-variant-numeric: tabular-nums !important;
+}
+.information-widget-resources {
+  font-size: 0.74rem !important;
+}
+.service-container,
+.service-container div {
+  font-size: 0.78rem !important;
+}
+
+/* === Uniform spacing across ALL sections (fits above taskbar) === */
+#layout-groups {
+  margin-top: 0.45rem !important;
+  margin-bottom: 0.5rem !important;
+  row-gap: 0.65rem !important;
+}
+
+.services-group,
+.bookmark-group {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.services-group > button,
+.bookmark-group > button {
+  border-bottom: 1px solid rgba(0, 229, 255, 0.16);
+  padding-bottom: 4px;
+  margin-bottom: 6px;
+}
+
+.bookmark-group ul {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+h2.service-group-name,
+h2.bookmark-group-name {
+  font-family: 'Orbitron', sans-serif !important;
+  font-size: 0.92rem !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  background: linear-gradient(180deg, var(--chrome-hi) 0%, var(--chrome-mid) 48%, var(--chrome-lo) 54%, #dfe7ec 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 4px rgba(0, 229, 255, 0.38));
+}
+
+/* === Armored service cards === */
+.service-card {
+  background: var(--panel-bg) !important;
+  border: 1px solid var(--cyan-soft) !important;
+  border-radius: 10px !important;
+  padding: 6px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(242, 246, 248, 0.16),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.65),
+    0 8px 24px -12px rgba(0, 229, 255, 0.18) !important;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.service-card:hover {
+  background: var(--panel-hover) !important;
+  border-color: rgba(0, 229, 255, 0.72) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 10px 26px -10px rgba(0, 229, 255, 0.38),
+    0 0 0 1px rgba(0, 229, 255, 0.25) !important;
+  transform: translateY(-2px);
+}
+
+.service-name {
+  font-size: 0.98rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.03em;
+  color: #f4f8fc !important;
+}
+.service-description {
+  font-size: 0.8rem !important;
+  font-weight: 500 !important;
+  color: #8fa6c4 !important;
+}
+
+.service-block {
+  background: rgba(4, 9, 18, 0.66) !important;
+  border: 1px solid rgba(148, 179, 214, 0.13) !important;
+  border-radius: 6px !important;
+  padding: 6px 4px !important;
+}
+.service-block-value {
+  font-size: 0.85rem !important;
+  font-weight: 600 !important;
+  color: #eef6ff !important;
+}
+.service-block-label {
+  font-size: 0.68rem !important;
+  letter-spacing: 0.1em !important;
+  color: #7f96b5 !important;
+}
+
+/* === System Glances polish: equal 84px height, airy Top Processes, no duplicate Pi model === */
+[data-name="CPU"] .service-container.chart,
+[data-name="Memory"] .service-container.chart,
+[data-name="Top Processes"] .service-container.chart,
+[data-name="CPU"] .service-container.chart > div:last-child,
+[data-name="Memory"] .service-container.chart > div:last-child,
+[data-name="Top Processes"] .service-container.chart > div:last-child {
+  height: 84px !important;
+}
+
+[data-name="CPU"] .service-container > .bottom-3.left-3 {
+  display: none !important;
+}
+
+[data-name="Top Processes"] .service-container > .-top-2 > div > div {
+  height: 17.5px !important;
+  line-height: 17.5px !important;
+  font-size: 0.72rem !important;
+}
+[data-name="Top Processes"] .service-container .opacity-25 {
+  opacity: 0.82 !important;
+  color: #cbd5e1 !important;
+}
+
+/* === Glowing Docker status pills === */
+.service-tags {
+  top: 8px !important;
+  right: 8px !important;
+  margin-right: 0 !important;
+}
+.docker-status {
+  padding: 2px 7px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(148, 179, 214, 0.25);
+  background: rgba(4, 9, 18, 0.75) !important;
+}
+.docker-status > div {
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em !important;
+}
+.docker-status-healthy {
+  border-color: rgba(16, 185, 129, 0.45) !important;
+  background: rgba(16, 185, 129, 0.12) !important;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.18);
+}
+.docker-status-healthy > div {
+  color: #34d399 !important;
+}
+.docker-status-running {
+  border-color: rgba(0, 229, 255, 0.42) !important;
+  background: rgba(0, 229, 255, 0.10) !important;
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.16);
+}
+.docker-status-running > div {
+  color: #67e8f9 !important;
+}
+
+/* === Armored Bookmarks Dock === */
+.bookmark > a {
+  background: var(--panel-bg) !important;
+  border: 1px solid rgba(0, 229, 255, 0.18) !important;
+  border-radius: 8px !important;
+  margin-bottom: 0.45rem !important;
+  box-shadow:
+    inset 0 1px 0 rgba(242, 246, 248, 0.12),
+    0 4px 14px -8px rgba(0, 0, 0, 0.7) !important;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.bookmark > a:hover {
+  background: var(--panel-hover) !important;
+  border-color: rgba(0, 229, 255, 0.62) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 6px 18px -8px rgba(0, 229, 255, 0.34) !important;
+  transform: translateY(-1px);
+}
+.bookmark-icon {
+  font-family: 'Orbitron', sans-serif !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em;
+  color: var(--cyan) !important;
+  background: rgba(0, 229, 255, 0.08) !important;
+  border-right: 1px solid rgba(0, 229, 255, 0.18);
+  border-top-left-radius: 7px;
+  border-bottom-left-radius: 7px;
+}
+.bookmark > a:hover .bookmark-icon {
+  color: var(--gold) !important;
+  background: rgba(212, 175, 55, 0.12) !important;
+}
+.bookmark-name {
+  font-size: 0.92rem !important;
+  font-weight: 700 !important;
+  color: #f1f6fc !important;
+}
+.bookmark-description {
+  font-size: 0.78rem !important;
+  color: #88a0bf !important;
+}
