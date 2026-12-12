@@ -12,9 +12,9 @@
   "max_tasks": 8,
   "agent_timeout_min": 30,
   "roles": {
-    "planner": "mock",
-    "builder": "mock",
-    "reviewer": "mock",
+    "planner": "claude",
+    "builder": "claude",
+    "reviewer": "agy",
     "summarizer": "qwen"
   },
   "agents": {
