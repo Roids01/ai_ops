@@ -12,22 +12,30 @@ hideVersion: true
 layout:
   # Tab order follows the first group of each tab, so Commute opens by default.
   # Tab names must match the list in custom.js tabs().
-  # --- Commute tab ---
+  # Column counts (v2): every group uses "style: row" so its cards sit in one
+  # grid and line up. Phones drop to one column (v2 block in custom.css).
+  # --- Commute tab: 2 boards side by side, Stations full width ---
   "Commute":
     tab: Commute
+    style: row
+    columns: 2
   "Stations":
     tab: Commute
-  # --- Ops tab ---
+    style: row
+    columns: 1
+  # --- Ops tab: 5 across for both Pis ---
   "skynet":
     tab: Ops
     style: row
     columns: 5
   "skynetjr":
     tab: Ops
+    style: row
+    columns: 5
   # Reserved slot for Momus (matches the commented "Intel Watch" block in services.yaml).
   # "Intel Watch":
   #   tab: Ops
-  # --- Garden tab ---
+  # --- Garden tab: 2 sensor cards side by side ---
   "Garden":
     tab: Garden
     style: row

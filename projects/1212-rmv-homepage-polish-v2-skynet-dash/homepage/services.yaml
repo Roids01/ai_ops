@@ -1,6 +1,6 @@
 - Garden:
     - Air & Light:
-        icon: mdi-sprout
+        icon: mdi-sprout-#00e5ff
         description: Plant shelf environment
         widget:
           type: customapi
@@ -20,7 +20,7 @@
               label: Light
               format: number
     - Hydro & Peppers:
-        icon: mdi-water-thermometer
+        icon: mdi-water-thermometer-#00e5ff
         description: Ahopagarden + overwintered peppers
         widget:
           type: customapi
@@ -93,7 +93,7 @@
 
 - Commute:
     - Chelsea ⇄ Brigham Circle:
-        icon: mdi-bus-clock
+        icon: mdi-bus-clock-#00e5ff
         description: SL3 + Green Line E
         widget:
           type: customapi
@@ -110,7 +110,7 @@
             - field: updated
               label: Updated
     - Commuter Rail:
-        icon: mdi-train
+        icon: mdi-train-#00e5ff
         description: From South Station
         widget:
           type: customapi
@@ -125,7 +125,7 @@
 
 - Stations:
     - My Stations:
-        icon: mdi-subway-variant
+        icon: mdi-subway-variant-#00e5ff
         description: Next train per destination
         widget:
           type: customapi

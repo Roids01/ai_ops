@@ -351,3 +351,86 @@ h2.service-group-name {
   body { overflow-x: hidden; }
 }
 /* === skynet-polish v1 END === */
+
+/* === skynet-polish v2 BEGIN (one look across Commute, Ops, Garden) === */
+/* Layout and sizing only. Colors come from the base and v1 blocks; the only
+   new color is the Momus gold, used on the active tab and nowhere else.
+   Selectors here are scoped (#layout-groups ...) or new pseudo-elements, so
+   none of them repeat a v1 selector. */
+:root {
+  --v2-momus-gold: #f5c542;
+  --v2-card-min-h: 92px;
+  --v2-card-pad: 8px;
+  --v2-icon: 32px;
+}
+
+/* ---------- Cards: same min-height and padding on every tab ---------- */
+#layout-groups .service-card {
+  min-height: var(--v2-card-min-h);
+  padding: var(--v2-card-pad) !important;
+}
+
+/* ---------- Icons: one size and one cyan glow for PNGs and mdi- icons ---------- */
+/* Homepage sets icon width/height inline, so !important is needed. */
+#layout-groups .service-icon img,
+#layout-groups .service-icon > div {
+  width: var(--v2-icon) !important;
+  height: var(--v2-icon) !important;
+  max-width: var(--v2-icon) !important;
+  max-height: var(--v2-icon) !important;
+  object-fit: contain;
+  filter: drop-shadow(0 0 5px rgba(0, 229, 255, 0.45));
+}
+
+/* ---------- Section headers: same spacing and cyan tick on all tabs ---------- */
+#layout-groups .services-group h2.service-group-name {
+  display: flex;
+  align-items: center;
+  margin: 0 !important;
+  line-height: 1.6;
+}
+#layout-groups .services-group h2.service-group-name::before {
+  content: "";
+  flex: none;
+  width: 3px;
+  height: 0.95em;
+  margin-right: 9px;
+  border-radius: 2px;
+  background: var(--cyan);
+  box-shadow: 0 0 6px var(--cyan);
+}
+
+/* ---------- Tabs: gold Momus underline on the active tab only ---------- */
+/* A pseudo-element, so v1's cyan text/border/glow on .sk-tab-active stays as is. */
+.sk-tab-active { position: relative; }
+.sk-tab-active::after {
+  content: "";
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: -5px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--v2-momus-gold);
+  box-shadow: 0 0 8px rgba(245, 197, 66, 0.7);
+  pointer-events: none;
+}
+
+/* ---------- Phone: one column, no sideways scroll ---------- */
+@media (max-width: 640px) {
+  html { overflow-x: hidden; }
+  /* Every group takes the full width, and every row grid becomes one column. */
+  #layout-groups .services-group {
+    flex-basis: 100% !important;
+    max-width: 100% !important;
+    min-width: 0;
+  }
+  #layout-groups .services-group ul {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  #layout-groups .service-card { min-width: 0; max-width: 100%; }
+  #layout-groups .service-block-value { overflow-wrap: anywhere; }
+  /* Top info widgets wrap instead of pushing the page wider. */
+  #information-widgets #widgets-wrap { flex-wrap: wrap !important; }
+}
+/* === skynet-polish v2 END === */
