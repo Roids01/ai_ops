@@ -1,0 +1,24 @@
+title: SKYNET // MOMUS
+theme: dark
+color: slate
+headerStyle: boxedWidgets
+cardBlur: md
+cardStyle: hairline
+blockStyle: refined
+useEqualHeights: true
+disableCollapse: true
+hideVersion: true
+
+layout:
+  "Commute":
+    tab: Daily
+  "Stations":
+    tab: Daily
+  "Garden":
+    tab: Daily
+    style: row
+    columns: 2
+  "skynet":
+    tab: Skynet
+    style: row
+    columns: 5

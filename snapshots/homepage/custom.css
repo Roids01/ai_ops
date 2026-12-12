@@ -1,0 +1,353 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Orbitron:wght@600;700;900&family=Rajdhani:wght@500;600;700&display=swap');
+
+:root {
+  --cyan: #00e5ff;
+  --cyan-soft: rgba(0, 229, 255, 0.22);
+  --obsidian: #050912;
+  --panel-bg: linear-gradient(155deg, rgba(220, 234, 246, 0.065) 0%, rgba(8, 15, 28, 0.86) 55%);
+  --panel-hover: linear-gradient(155deg, rgba(0, 229, 255, 0.10) 0%, rgba(11, 21, 38, 0.92) 60%);
+}
+
+html { background: var(--obsidian) !important; }
+body > div, #__next, #page_wrapper, #inner_wrapper { background: transparent !important; }
+body {
+  background:
+    radial-gradient(ellipse 85% 45% at 50% -12%, rgba(0, 229, 255, 0.16) 0%, transparent 62%),
+    radial-gradient(ellipse 60% 45% at 100% 100%, rgba(14, 116, 144, 0.10) 0%, transparent 55%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100'%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34L28 66v34' fill='none' stroke='%2300e5ff' stroke-opacity='0.065'/%3E%3C/svg%3E"),
+    var(--obsidian) !important;
+  background-attachment: fixed !important;
+  font-family: 'Rajdhani', sans-serif !important;
+  font-weight: 600;
+  color: #e6f0fa;
+}
+
+#information-widgets { padding: 0.55rem 0 0 !important; }
+@media (min-width: 1180px) {
+  #widgets-wrap, #information-widgets-right {
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
+    gap: 0.5rem !important;
+  }
+}
+.widget-container, .information-widget-form {
+  background: var(--panel-bg) !important;
+  border: 1px solid var(--cyan-soft) !important;
+  border-radius: 10px !important;
+  padding: 6px 10px !important;
+  margin: 0 !important;
+  min-height: 52px;
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: inset 0 1px 0 rgba(242, 246, 248, 0.14), 0 6px 20px -10px rgba(0, 229, 255, 0.22) !important;
+}
+.information-widget-greeting span {
+  font-family: 'Orbitron', sans-serif !important;
+  font-size: 0.9rem !important;
+  letter-spacing: 0.06em !important;
+  color: #f2f6f8 !important;
+  text-shadow: 0 0 10px rgba(0, 229, 255, 0.35);
+  white-space: nowrap;
+}
+.information-widget-form { flex: 0 1 185px !important; max-width: 185px !important; min-width: 145px !important; }
+.information-widget-form input {
+  background: rgba(4, 9, 18, 0.78) !important;
+  border: 1px solid rgba(148, 179, 214, 0.22) !important;
+  color: #eef6ff !important;
+  border-radius: 6px !important;
+  height: 32px !important;
+}
+.resource-icon { width: 16px !important; height: 16px !important; color: var(--cyan) !important; }
+.resource-usage > div { background: linear-gradient(90deg, #0ea5e9, var(--cyan)) !important; }
+
+.information-widget-datetime, .information-widget-resources,
+.information-widget-openmeteo .widget-inner-text > div:first-child,
+.service-block-value, .service-container {
+  font-family: 'JetBrains Mono', monospace !important;
+  font-variant-numeric: tabular-nums !important;
+}
+.information-widget-resources { font-size: 0.74rem !important; }
+
+#layout-groups { margin-top: 0.55rem !important; row-gap: 0.85rem !important; }
+.services-group > button {
+  border-bottom: 1px solid rgba(0, 229, 255, 0.18);
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+}
+h2.service-group-name {
+  font-family: 'Orbitron', sans-serif !important;
+  font-size: 0.92rem !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  background: linear-gradient(180deg, #f2f6f8 0%, #b8c4cc 50%, #687784 56%, #dfe7ec 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 4px rgba(0, 229, 255, 0.38));
+}
+
+.service-card {
+  background: var(--panel-bg) !important;
+  border: 1px solid var(--cyan-soft) !important;
+  border-radius: 10px !important;
+  padding: 6px !important;
+  box-shadow: inset 0 1px 0 rgba(242, 246, 248, 0.16), 0 8px 24px -12px rgba(0, 229, 255, 0.18) !important;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.service-card:hover {
+  background: var(--panel-hover) !important;
+  border-color: rgba(0, 229, 255, 0.72) !important;
+  transform: translateY(-2px);
+}
+.service-name { font-size: 0.98rem !important; font-weight: 700 !important; color: #f4f8fc !important; }
+.service-description { font-size: 0.8rem !important; color: #8fa6c4 !important; }
+
+.service-block {
+  background: rgba(4, 9, 18, 0.68) !important;
+  border: 1px solid rgba(148, 179, 214, 0.14) !important;
+  border-radius: 7px !important;
+  padding: 7px 6px !important;
+}
+.service-block-value { font-size: 0.9rem !important; font-weight: 600 !important; color: #eef6ff !important; }
+.service-block-label { font-size: 0.68rem !important; letter-spacing: 0.1em !important; color: #7f96b5 !important; }
+
+.docker-status { padding: 2px 7px !important; border-radius: 999px !important; }
+.docker-status-healthy { border: 1px solid rgba(16, 185, 129, 0.45) !important; background: rgba(16, 185, 129, 0.12) !important; }
+.docker-status-healthy > div { color: #34d399 !important; }
+.docker-status-running { border: 1px solid rgba(0, 229, 255, 0.42) !important; background: rgba(0, 229, 255, 0.10) !important; }
+.docker-status-running > div { color: #67e8f9 !important; }
+
+/* Garden sensor thresholds */
+.service-block.gd-ok { border-color: rgba(52, 211, 153, 0.34) !important; background: rgba(16, 185, 129, 0.08) !important; }
+.service-block.gd-ok .service-block-value { color: #6ee7b7 !important; }
+.service-block.gd-hot { border-color: rgba(251, 113, 133, 0.62) !important; background: rgba(244, 63, 94, 0.14) !important; box-shadow: 0 0 14px -4px rgba(244, 63, 94, 0.45); }
+.service-block.gd-hot .service-block-value { color: #fda4af !important; }
+.service-block.gd-cold { border-color: rgba(56, 189, 248, 0.65) !important; background: rgba(14, 165, 233, 0.14) !important; box-shadow: 0 0 14px -4px rgba(56, 189, 248, 0.45); }
+.service-block.gd-cold .service-block-value { color: #7dd3fc !important; }
+.service-block.gd-stale { border-color: rgba(245, 158, 11, 0.55) !important; background: rgba(245, 158, 11, 0.11) !important; }
+.service-block.gd-stale .service-block-value { color: #fcd34d !important; }
+
+/* === skynet-polish v1 BEGIN (Garden states, MBTA boards, tabs) === */
+:root {
+  --sk-ok: #34d399;
+  --sk-warn: #fbbf24;
+  --sk-bad: #f87171;
+  --sk-steel: #8fa6c4;
+  --sk-digit: #00e5ff;
+  --sk-orange: #ed8b00;
+  --sk-red: #da291c;
+  --sk-green: #00843d;
+  --sk-purple: #80276c;
+  --sk-bus: #ffc72c;
+}
+
+/* ---------- Garden status wells ---------- */
+#layout-groups .service-block.sk-state {
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+#layout-groups .service-block.sk-state::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: transparent;
+}
+#layout-groups .service-block.sk-state.sk-ok {
+  background: rgba(52, 211, 153, 0.07) !important;
+  border-color: rgba(52, 211, 153, 0.45) !important;
+  box-shadow: inset 0 0 14px -6px rgba(52, 211, 153, 0.5) !important;
+}
+#layout-groups .service-block.sk-state.sk-ok::before { background: var(--sk-ok); }
+#layout-groups .service-block.sk-state.sk-ok .service-block-value { color: var(--sk-ok) !important; }
+
+#layout-groups .service-block.sk-state.sk-warn {
+  background: rgba(251, 191, 36, 0.07) !important;
+  border-color: rgba(251, 191, 36, 0.5) !important;
+  box-shadow: inset 0 0 14px -6px rgba(251, 191, 36, 0.5) !important;
+}
+#layout-groups .service-block.sk-state.sk-warn::before { background: var(--sk-warn); }
+#layout-groups .service-block.sk-state.sk-warn .service-block-value { color: var(--sk-warn) !important; }
+
+#layout-groups .service-block.sk-state.sk-bad {
+  background: rgba(248, 113, 113, 0.09) !important;
+  border-color: rgba(248, 113, 113, 0.6) !important;
+  box-shadow: inset 0 0 16px -6px rgba(248, 113, 113, 0.6) !important;
+  animation: sk-throb 2.4s ease-in-out infinite;
+}
+#layout-groups .service-block.sk-state.sk-bad::before { background: var(--sk-bad); }
+#layout-groups .service-block.sk-state.sk-bad .service-block-value { color: var(--sk-bad) !important; }
+
+#layout-groups .service-block.sk-state.sk-neutral {
+  background: rgba(4, 9, 18, 0.66) !important;
+  border-color: rgba(148, 179, 214, 0.13) !important;
+  box-shadow: none !important;
+}
+#layout-groups .service-block.sk-state.sk-neutral .service-block-value { color: #eef6ff !important; }
+
+@keyframes sk-throb {
+  0%, 100% { box-shadow: inset 0 0 16px -6px rgba(248, 113, 113, 0.6); }
+  50% { box-shadow: inset 0 0 22px -4px rgba(248, 113, 113, 0.85); }
+}
+
+/* ---------- Departure boards (Commute, Rail, Stations, Buses) ---------- */
+.sk-board .sk-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px;
+  background: rgba(2, 6, 14, 0.72) !important;
+  border: 1px solid rgba(0, 229, 255, 0.07);
+  border-radius: 6px !important;
+  padding: 5px 8px !important;
+  margin: 3px 0 !important;
+}
+.sk-board .sk-row > .sk-src { display: none !important; }
+.sk-board .sk-label {
+  font-family: 'Rajdhani', sans-serif !important;
+  font-weight: 600 !important;
+  font-size: 0.86rem !important;
+  letter-spacing: 0.03em;
+  color: #c9d6e4 !important;
+  padding-left: 0 !important;
+  white-space: nowrap;
+}
+.sk-render {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: 2px 6px;
+  text-align: right;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-variant-numeric: tabular-nums;
+}
+.sk-time {
+  color: var(--sk-digit) !important;
+  font-weight: 600;
+  text-shadow: 0 0 6px rgba(0, 229, 255, 0.45);
+}
+.sk-time.sk-sched { opacity: 0.5; text-shadow: none; }
+.sk-sep { font-size: 0; } .sk-sep::after { content: "·"; font-size: 0.8rem; color: #3b4b60; }
+.sk-unit { color: var(--sk-steel); font-size: 0.72em; letter-spacing: 0.08em; }
+.sk-muted { color: var(--sk-steel); opacity: 0.8; }
+.sk-flag {
+  font-size: 0.72em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+.sk-bad-text { color: var(--sk-bad) !important; background: rgba(248, 113, 113, 0.12); border: 1px solid rgba(248, 113, 113, 0.45); }
+.sk-warn-text { color: var(--sk-warn) !important; background: rgba(251, 191, 36, 0.10); border: 1px solid rgba(251, 191, 36, 0.45); }
+.sk-pill {
+  font-size: 0.75em;
+  padding: 1px 8px;
+  border-radius: 999px;
+  color: var(--sk-ok) !important;
+  background: rgba(52, 211, 153, 0.10);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+}
+
+/* Service alert banner: full width, left aligned, wraps */
+.sk-board .sk-row.sk-alert {
+  flex-wrap: wrap;
+  background: rgba(248, 113, 113, 0.08) !important;
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  border-left: 3px solid var(--sk-bad);
+}
+.sk-board .sk-row.sk-alert .sk-label { color: var(--sk-bad) !important; }
+.sk-board .sk-row.sk-alert .sk-render { flex-basis: 100%; justify-content: flex-start; text-align: left; }
+.sk-alert-text {
+  color: #fecaca;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  white-space: normal;
+}
+
+/* Commuter Rail accent */
+.sk-rail .service-card,
+.sk-rail.service-card { border-left: 3px solid var(--sk-purple) !important; }
+.sk-rail .sk-row { border-left: 2px solid rgba(128, 39, 108, 0.7); }
+
+/* Buses accent (future card) */
+.sk-buses .service-card,
+.sk-buses.service-card { border-left: 3px solid var(--sk-bus) !important; }
+
+/* Stations: line dots next to station names */
+.sk-stations .sk-label[data-lines]::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 8px;
+  border-radius: 50%;
+  vertical-align: 1px;
+}
+.sk-stations .sk-label[data-lines="orange"]::before { background: var(--sk-orange); box-shadow: 0 0 6px rgba(237, 139, 0, 0.6); }
+.sk-stations .sk-label[data-lines="green"]::before { background: var(--sk-green); box-shadow: 0 0 6px rgba(52, 211, 153, 0.55); }
+.sk-stations .sk-label[data-lines="orange green"]::before {
+  background: linear-gradient(90deg, var(--sk-orange) 50%, var(--sk-green) 50%);
+  box-shadow: 0 0 6px rgba(237, 139, 0, 0.4);
+}
+.sk-stations .sk-label[data-lines="red green"]::before {
+  background: linear-gradient(90deg, var(--sk-red) 50%, var(--sk-green) 50%);
+  box-shadow: 0 0 6px rgba(218, 41, 28, 0.45);
+}
+.sk-stations .sk-row.sk-empty { opacity: 0.45; }
+
+/* Destination chips */
+.sk-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 1px 7px;
+  border-radius: 4px;
+  background: rgba(148, 179, 214, 0.06);
+  border: 1px solid rgba(148, 179, 214, 0.10);
+}
+.sk-dot { width: 7px; height: 7px; border-radius: 50%; align-self: center; flex: none; }
+.sk-line-orange { background: var(--sk-orange); }
+.sk-line-red { background: var(--sk-red); }
+.sk-line-green { background: var(--sk-green); box-shadow: 0 0 5px rgba(52, 211, 153, 0.7); }
+.sk-line-unknown { background: #687784; }
+.sk-sign {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600;
+  font-size: 0.82rem;
+  color: #a9b8c8;
+}
+
+/* ---------- Tabs ---------- */
+.sk-tab {
+  font-family: 'Orbitron', sans-serif !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase;
+  font-size: 0.72rem !important;
+  color: var(--sk-steel) !important;
+  background: rgba(4, 9, 18, 0.6) !important;
+  border: 1px solid rgba(0, 229, 255, 0.14) !important;
+  border-radius: 6px !important;
+  transition: all 0.2s ease;
+}
+.sk-tab:hover { color: #e6f6ff !important; border-color: rgba(0, 229, 255, 0.45) !important; }
+.sk-tab.sk-tab-active {
+  color: var(--sk-digit) !important;
+  border-color: rgba(0, 229, 255, 0.7) !important;
+  box-shadow: 0 0 12px -2px rgba(0, 229, 255, 0.45), inset 0 -2px 0 var(--sk-digit) !important;
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 640px) {
+  .sk-stations .sk-row { flex-wrap: wrap; }
+  .sk-stations .sk-render { flex-basis: 100%; justify-content: flex-start; padding-left: 17px; }
+  .sk-board .sk-label { font-size: 0.82rem !important; }
+  .sk-chip { padding: 1px 5px; }
+  body { overflow-x: hidden; }
+}
+/* === skynet-polish v1 END === */

@@ -1,0 +1,24 @@
+- greeting:
+    text_size: xl
+    text: "SKYNET // ONLINE"
+- resources:
+    cpu: true
+    memory: true
+    disk: /
+    cputemp: true
+    uptime: true
+- search:
+    provider: google
+    focus: true
+    showSearchSuggestions: true
+    target: _blank
+- datetime:
+    text_size: xl
+    format:
+      timeStyle: short
+- openmeteo:
+    label: Chelsea
+    latitude: 42.39
+    longitude: -71.03
+    units: imperial
+    cache: 5
