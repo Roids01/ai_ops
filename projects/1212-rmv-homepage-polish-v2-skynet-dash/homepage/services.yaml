@@ -56,6 +56,10 @@
         href: http://skynet:3001
         server: my-docker
         container: uptime-kuma
+        widget:
+          type: uptimekuma
+          url: http://skynet:3001
+          slug: "{{HOMEPAGE_VAR_UPTIME_KUMA_SLUG}}"
     - ntfy:
         icon: ntfy.png
         href: http://skynet:8090
