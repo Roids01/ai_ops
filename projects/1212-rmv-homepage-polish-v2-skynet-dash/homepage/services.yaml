@@ -1,0 +1,201 @@
+- Garden:
+    - Air & Light:
+        icon: mdi-sprout
+        description: Plant shelf environment
+        widget:
+          type: customapi
+          url: http://host.docker.internal:8095/latest.json
+          refreshInterval: 60000
+          display: block
+          mappings:
+            - field: air_f
+              label: Air
+              format: float
+              suffix: " °F"
+            - field: humidity
+              label: Humidity
+              format: number
+              suffix: " %"
+            - field: light_vis
+              label: Light
+              format: number
+    - Hydro & Peppers:
+        icon: mdi-water-thermometer
+        description: Ahopagarden + overwintered peppers
+        widget:
+          type: customapi
+          url: http://host.docker.internal:8095/latest.json
+          refreshInterval: 60000
+          display: block
+          mappings:
+            - field: water_f
+              label: Reservoir
+              format: float
+              suffix: " °F"
+            - field: soil_pct
+              label: Pepper Soil
+              format: number
+              suffix: " %"
+            - field: time
+              label: Updated
+              format: text
+
+- skynet:
+    - Pi-hole:
+        icon: pi-hole.png
+        href: http://skynet:8080/admin
+        server: my-docker
+        container: pihole
+        widget:
+          type: pihole
+          url: http://pihole
+          version: 6
+          key: "{{HOMEPAGE_VAR_PIHOLE_KEY}}"
+    - Uptime Kuma:
+        icon: uptime-kuma.png
+        href: http://skynet:3001
+        server: my-docker
+        container: uptime-kuma
+    - ntfy:
+        icon: ntfy.png
+        href: http://skynet:8090
+        server: my-docker
+        container: ntfy
+    - Portainer:
+        icon: portainer.png
+        href: https://skynet:9443
+        server: my-docker
+        container: portainer
+        widget:
+          type: portainer
+          url: http://portainer:9000
+          env: 3
+          key: "{{HOMEPAGE_VAR_PORTAINER_KEY}}"
+    - Glances:
+        icon: glances.png
+        href: http://skynet:61208
+        server: my-docker
+        container: glances
+        widget:
+          type: glances
+          url: http://glances:61208
+          version: 5
+          metric: info
+
+# Reserved slot for Momus (ai_ops/plans/2026-12-06-pi4-skynet-momus-homepage-widget.md)
+# - Intel Watch:
+#     - Momus Verdict: ...
+#     - Latest Signals: ...
+
+- Commute:
+    - Chelsea ⇄ Brigham Circle:
+        icon: mdi-bus-clock
+        description: SL3 + Green Line E
+        widget:
+          type: customapi
+          url: http://100.112.2.105:8095/mbta.json
+          refreshInterval: 30000
+          display: list
+          mappings:
+            - field: sl3
+              label: SL3 from Chelsea
+            - field: e_home
+              label: Green E from Brigham
+            - field: alert
+              label: Service
+            - field: updated
+              label: Updated
+    - Commuter Rail:
+        icon: mdi-train
+        description: From South Station
+        widget:
+          type: customapi
+          url: http://100.112.2.105:8095/mbta.json
+          refreshInterval: 30000
+          display: list
+          mappings:
+            - field: cr_providence
+              label: To Providence
+            - field: cr_worcester
+              label: To Worcester
+
+- Stations:
+    - My Stations:
+        icon: mdi-subway-variant
+        description: Next train per destination
+        widget:
+          type: customapi
+          url: http://100.112.2.105:8095/mbta.json
+          refreshInterval: 30000
+          display: list
+          mappings:
+            - field: st_malden_center
+              label: Malden Center
+            - field: st_wellington
+              label: Wellington
+            - field: st_assembly
+              label: Assembly
+            - field: st_north_station
+              label: North Station
+            - field: st_haymarket
+              label: Haymarket
+            - field: st_park_street
+              label: Park Street
+            - field: st_chinatown
+              label: Chinatown
+            - field: st_boylston
+              label: Boylston
+            - field: st_back_bay
+              label: Back Bay
+            - field: st_longwood_medical_area
+              label: Longwood Medical
+            - field: st_brigham_circle
+              label: Brigham Circle
+
+- skynetjr:
+    - skynetjr:
+        icon: raspberry-pi.png
+        href: http://skynetjr:61208
+        widget:
+          type: glances
+          url: http://100.97.198.79:61208
+          version: 5
+          metric: info
+    - skynetjr CPU:
+        icon: glances.png
+        widget:
+          type: glances
+          url: http://100.97.198.79:61208
+          version: 5
+          metric: cpu
+    - skynetjr Memory:
+        icon: glances.png
+        widget:
+          type: glances
+          url: http://100.97.198.79:61208
+          version: 5
+          metric: memory
+    - skynetjr Temp:
+        icon: mdi-thermometer
+        widget:
+          type: customapi
+          url: http://100.97.198.79:61208/api/5/sensors
+          refreshInterval: 15000
+          mappings:
+            - field:
+                data:
+                  "0": value
+              label: CPU
+              format: number
+              suffix: " °C"
+            - field:
+                data:
+                  "1": value
+              label: Fan
+              format: number
+              suffix: " RPM"
+    - Ollama:
+        icon: ollama.png
+        href: http://skynetjr:11434
+        description: Qwen 2.5 3B, morning brief
+        siteMonitor: http://100.97.198.79:11434
