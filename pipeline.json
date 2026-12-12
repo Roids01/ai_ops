@@ -1,0 +1,35 @@
+{
+  "repo": "~/ai_ops",
+  "base_branch": "main",
+  "worktrees": "~/pipeline-data/worktrees",
+  "state": "~/pipeline-data",
+
+  "ntfy": "http://skynet:8090",
+  "notify_topic": "skynet-pipeline",
+  "reply_topic": "skynet-pipeline-reply",
+
+  "ollama": "http://localhost:11434",
+  "qwen_model": "qwen2.5:3b",
+
+  "max_rounds": 3,
+  "max_tasks": 8,
+  "agent_timeout_min": 30,
+
+  "roles": {
+    "planner": "mock",
+    "builder": "mock",
+    "reviewer": "mock",
+    "summarizer": "qwen"
+  },
+
+  "agents": {
+    "claude": {
+      "text": ["claude", "-p", "{prompt}"],
+      "edit": ["claude", "-p", "{prompt}", "--permission-mode", "acceptEdits"]
+    },
+    "gemini": {
+      "text": ["gemini", "-p", "{prompt}"],
+      "edit": ["gemini", "-p", "{prompt}", "--approval-mode", "auto_edit"]
+    }
+  }
+}

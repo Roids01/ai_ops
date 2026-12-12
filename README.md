@@ -1,34 +1,59 @@
-# ai_ops — Mission Control Hub
+# ai_ops pipeline
 
-A shared coordination repo for two AI agents (Claude Code and Gemini, in the browser or in Antigravity) and Alex's Raspberry Pis: the Pi 4 `skynet` (live) and a Pi 5 (being built).
+AI agents that plan, build and review projects for you on skynetjr, with
+approvals from your phone.
 
 ```
-            ┌──────────────┐   plans/ (draft → approved)   ┌───────────────┐
-            │    Gemini    │ ─────────────────────────────▶ │  Claude Code  │
-            │ architecture │                                │ execution,    │
-            │ math · BOMs  │ ◀───────────────────────────── │ tests · git   │
-            │ audits       │     STATE.md · telemetry/      └──────┬────────┘
-            └──────────────┘                                       │ ssh + tmux
-                         ▲                                         ▼
-                         │                                 ┌───────────────┐
-                         └──────── Alex approves plans ─── │ Raspberry Pi 5│
-                                                           └───────────────┘
+idea (phone or inbox) -> Planner writes plan -> YOU approve (ntfy button)
+  -> for each task: Builder edits code -> Reviewer checks -> retry up to 3x
+  -> branch pushed to GitHub + Qwen summary -> YOU open a PR and merge
 ```
 
-## How it works
-1. **Gemini** drafts a plan (`status: draft`). In Antigravity it commits the plan itself; in the browser it's read-only, so it outputs a Markdown block and Alex pastes it to Claude Code to commit.
-2. **Alex** approves it, either in the file or just by saying so in chat.
-3. **Claude Code** runs it locally or on the Pi, tests, commits, and updates `STATE.md`.
-4. Results flow back as metrics in `telemetry/` for Gemini's next audit.
+| Role       | Default | Job |
+|------------|---------|-----|
+| planner    | claude  | Writes `plan.md` with 2-8 small tasks |
+| builder    | gemini  | Edits files in `projects/<job>/` for one task |
+| reviewer   | claude  | Reads the diff, answers `VERDICT: PASS` or `FAIL` + fixes |
+| summarizer | qwen    | Writes the "done" summary, free and local |
 
-## Files
-| File | Purpose |
-|---|---|
-| `AGENTS.md` | Shared rules for both models (the source of truth) |
-| `CLAUDE.md` | Claude Code entry point — imports AGENTS.md |
-| `GEMINI.md` | Gemini entry point (web chat: upload it; CLI: auto-loaded) — imports AGENTS.md |
-| `STATE.md` | One-line status per project |
-| `plans/` | Plans, audits, handoffs (`_TEMPLATE.md` inside) |
-| `prompts/` | Reusable prompts for each model |
-| `telemetry/` | Summarized run metrics |
-| `pi-setup/` | Pi notes and scripts (`pi4-skynet.md` for the live Pi 4) |
+Change who does what in `pipeline.json` → `roles`. The reviewer should be a
+different model from the builder.
+
+## Guardrails built in
+
+- Agents only ever work on a `job/...` branch in a separate worktree. Nothing
+  touches `main`; you merge with a pull request.
+- Builder changes outside `projects/<job>/` are thrown away and count as a failed round.
+- Max 3 review rounds per task and 3 plan revisions (`max_rounds`), max 8
+  tasks (`max_tasks`), 30-minute timeout per agent call.
+- Only one run at a time (lock file).
+
+## Folders
+
+- `~/ai_ops/pipeline/` — this code (in git)
+- `~/pipeline-data/jobs/<job>/` — plan, build notes, reviews, log, summary (not in git)
+- `~/pipeline-data/inbox/` — drop an `idea.md` here to start a job
+- `~/pipeline-data/worktrees/<job>/` — where the agents work
+
+## Phone commands
+
+Subscribe in the ntfy app to `skynet-pipeline` on server `http://skynet:8090`
+(notifications) and to `skynet-pipeline-reply` (where you send commands).
+Send to `skynet-pipeline-reply`:
+
+- `new <your idea>`: start a job
+- `approve <job>`: approve a plan (or tap the button on the notification)
+- `revise <job> <notes>`: send the plan back with changes
+- `reject <job>`: cancel
+
+## Command line
+
+```
+python3 pipeline/pipeline.py status
+python3 pipeline/pipeline.py new "idea"
+python3 pipeline/pipeline.py approve 1212-abc
+python3 pipeline/pipeline.py check     # test each agent answers
+python3 pipeline/pipeline.py run       # advance all jobs (cron does this)
+```
+
+Logs: `~/pipeline-data/run.log` and each job's `log.txt`.
