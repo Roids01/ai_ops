@@ -241,11 +241,12 @@
 
   // ---------- Tabs ----------
   const tabs = () => {
-    const names = ["Daily", "Skynet"];
+    const names = ["Commute", "Ops", "Garden"]; // must match tab: values in settings.yaml
     const hash = decodeURIComponent(location.hash.replace("#", "")).toLowerCase();
     document.querySelectorAll("button, a").forEach((b) => {
       const t = b.textContent.trim();
-      if (!names.includes(t) || b.closest(".service-card")) return;
+      // Skip cards and group headings: "Commute"/"Garden" are also group names.
+      if (!names.includes(t) || b.closest(".service-card, .services-group")) return;
       b.classList.add("sk-tab");
       const active = hash ? hash === t.toLowerCase() : t === names[0];
       b.classList.toggle("sk-tab-active", active);

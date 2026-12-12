@@ -10,15 +10,25 @@ disableCollapse: true
 hideVersion: true
 
 layout:
+  # Tab order follows the first group of each tab, so Commute opens by default.
+  # Tab names must match the list in custom.js tabs().
+  # --- Commute tab ---
   "Commute":
-    tab: Daily
+    tab: Commute
   "Stations":
-    tab: Daily
-  "Garden":
-    tab: Daily
-    style: row
-    columns: 2
+    tab: Commute
+  # --- Ops tab ---
   "skynet":
-    tab: Skynet
+    tab: Ops
     style: row
     columns: 5
+  "skynetjr":
+    tab: Ops
+  # Reserved slot for Momus (matches the commented "Intel Watch" block in services.yaml).
+  # "Intel Watch":
+  #   tab: Ops
+  # --- Garden tab ---
+  "Garden":
+    tab: Garden
+    style: row
+    columns: 2
