@@ -359,6 +359,8 @@ def poll_phone():
     if msgs:
         state_f.write_text(msgs[-1]["id"])
     if not since:  # first run: don't replay old messages
+        if not msgs:  # empty topic: start from now
+            state_f.write_text(str(int(datetime.datetime.now().timestamp())))
         return
     for m in msgs:
         handle_command(m.get("message", ""))
